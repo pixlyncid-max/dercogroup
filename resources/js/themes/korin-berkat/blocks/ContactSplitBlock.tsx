@@ -1,5 +1,6 @@
+import { usePage } from '@inertiajs/react';
 import { useRef } from 'react';
-import type { ContactFormBlockData, ContactInfoBlockData } from '@/core';
+import type { ContactFormBlockData, ContactInfoBlockData, SharedPageProps } from '@/core';
 import { Container, Heading, Section } from '@/ui';
 import { useGsapParallax } from '../useKorinBerkatMotion';
 import { ContactFormContent } from './ContactFormBlock';
@@ -16,9 +17,16 @@ export function KorinBerkatContactSplit({
     formData,
     hasHeroH1 = false,
 }: KorinBerkatContactSplitProps) {
+    const { props } = usePage<SharedPageProps>();
     const bannerRef = useRef<HTMLDivElement | null>(null);
     const bannerBgRef = useRef<HTMLDivElement | null>(null);
     useGsapParallax(bannerRef, bannerBgRef, 12);
+    const bannerImage =
+        (infoData.banner_image && !infoData.banner_image.includes('placeholder-image.svg')
+            ? infoData.banner_image
+            : null) ||
+        props.siteMedia?.contact_banner ||
+        '/images/placeholders/aerial-pit-1280.webp';
 
     return (
         <>
@@ -33,7 +41,7 @@ export function KorinBerkatContactSplit({
                         className="pointer-events-none absolute inset-0 z-0 will-change-transform"
                     >
                         <img
-                            src="/images/placeholders/aerial-pit-1280.webp"
+                            src={bannerImage}
                             alt=""
                             className="h-full w-full object-cover object-center opacity-45"
                         />

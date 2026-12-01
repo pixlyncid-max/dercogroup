@@ -1,7 +1,7 @@
-import { Link } from '@inertiajs/react';
+import { Link, usePage } from '@inertiajs/react';
 import { ArrowUpRight, Phone } from 'lucide-react';
 import { useRef } from 'react';
-import type { CtaBannerBlockData } from '@/core';
+import type { CtaBannerBlockData, SharedPageProps } from '@/core';
 import { Container, Heading, Section } from '@/ui';
 import { useGsapStagger } from '../useKorinBerkatMotion';
 
@@ -15,8 +15,13 @@ export interface CtaBannerBlockProps {
  * diagonal gold wedge on right corner, and solid gold CTA button.
  */
 export function CtaBannerBlock({ data }: CtaBannerBlockProps) {
+    const { props } = usePage<SharedPageProps>();
     const contentRef = useRef<HTMLDivElement | null>(null);
     useGsapStagger(contentRef, { y: 20, stagger: 0.08, duration: 0.65 });
+    const bgImage =
+        data.image && !data.image.includes('placeholder-image.svg')
+            ? data.image
+            : props.siteMedia?.cta_banner || '/images/placeholders/coal-stockpile-1280.webp';
 
     return (
         <Section
@@ -26,7 +31,7 @@ export function CtaBannerBlock({ data }: CtaBannerBlockProps) {
             {/* Subtle Background Coal Photo */}
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
                 <img
-                    src="/images/placeholders/coal-stockpile-1280.webp"
+                    src={bgImage}
                     alt=""
                     className="h-full w-full object-cover object-center opacity-25"
                     loading="lazy"

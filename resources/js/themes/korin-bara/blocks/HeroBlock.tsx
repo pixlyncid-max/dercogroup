@@ -1,7 +1,7 @@
-import { Link } from '@inertiajs/react';
+import { Link, usePage } from '@inertiajs/react';
 import { ArrowRight } from 'lucide-react';
 import { motion, useReducedMotion, type Variants } from 'motion/react';
-import { useLocale, type HeroBlockData } from '@/core';
+import { useLocale, type HeroBlockData, type SharedPageProps } from '@/core';
 import { Container, Image } from '@/ui';
 
 export interface HeroBlockProps {
@@ -9,10 +9,14 @@ export interface HeroBlockProps {
 }
 
 export function HeroBlock({ data }: HeroBlockProps) {
+    const { props } = usePage<SharedPageProps>();
     const { t } = useLocale();
     const prefersReducedMotion = Boolean(useReducedMotion());
 
-    const heroImage = data.image || '/images/placeholders/hero-excavator-1280.webp';
+    const heroImage =
+        (data.image && !data.image.includes('placeholder-image.svg') ? data.image : null) ||
+        props.siteMedia?.hero_fallback ||
+        '/images/placeholders/hero-excavator-1280.webp';
     const primaryLabel = data.primary_cta_label || t('read_more');
     const primaryHref = data.primary_cta_href || '#';
     const secondaryLabel = data.secondary_cta_label || t('contact_us');

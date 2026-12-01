@@ -15,7 +15,11 @@ export interface HeroBlockProps {
 export function HeroBlock({ data }: HeroBlockProps) {
     const { props } = usePage<SharedPageProps>();
     const { t } = useLocale();
-    const heroImage = data.image ?? props.company?.featured_image_url ?? null;
+    const heroImage =
+        (data.image && !data.image.includes('placeholder-image.svg') ? data.image : null) ??
+        props.company?.featured_image_url ??
+        props.siteMedia?.hero_fallback ??
+        null;
     const heroAlt =
         data.image_alt || props.company?.featured_image_alt || props.company?.name || data.title;
 

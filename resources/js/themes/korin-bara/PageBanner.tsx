@@ -1,6 +1,6 @@
-import { Link } from '@inertiajs/react';
+import { Link, usePage } from '@inertiajs/react';
 import { ChevronRight } from 'lucide-react';
-import { useLocale } from '@/core';
+import { useLocale, type SharedPageProps } from '@/core';
 import { Container, Image } from '@/ui';
 
 export interface PageBannerProps {
@@ -21,15 +21,40 @@ const bannerImagesByKeyword: Record<string, string> = {
 };
 
 export function PageBanner({ title, image, imageAlt }: PageBannerProps) {
+    const { props } = usePage<SharedPageProps>();
     const { locale, t } = useLocale();
     const homeHref = `/${locale}`;
+
+    const pageKey = props.page?.key;
+    const firstBlockData = (props.blocks?.[0]?.data ?? {}) as {
+        banner_image?: string | null;
+        image?: string | null;
+    };
+    const cmsBannerImage =
+        (firstBlockData.banner_image && !firstBlockData.banner_image.includes('placeholder-image.svg')
+            ? firstBlockData.banner_image
+            : null) ||
+        (pageKey === 'about' && firstBlockData.image && !firstBlockData.image.includes('placeholder-image.svg')
+            ? firstBlockData.image
+            : null);
+
+    const siteMediaBanner =
+        pageKey === 'about'
+            ? props.siteMedia?.about_banner
+            : pageKey === 'operations'
+              ? props.siteMedia?.operations_banner
+              : pageKey === 'products'
+                ? props.siteMedia?.products_banner
+                : pageKey === 'contact'
+                  ? props.siteMedia?.contact_banner
+                  : undefined;
 
     const normalizedTitle = title.toLowerCase();
     const fallbackImage =
         Object.entries(bannerImagesByKeyword).find(([key]) => normalizedTitle.includes(key))?.[1] ??
         '/images/placeholders/pit-benches-1280.webp';
 
-    const bannerImage = image || fallbackImage;
+    const bannerImage = image || cmsBannerImage || siteMediaBanner || fallbackImage;
 
     return (
         <section

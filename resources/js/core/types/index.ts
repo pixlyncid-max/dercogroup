@@ -190,6 +190,9 @@ export interface CtaBannerBlockData {
     phone?: string;
     cta_label: string;
     cta_href: string;
+    image?: string | null;
+    image_srcset?: string | null;
+    image_alt?: string;
 }
 
 export interface TimelineItemData {
@@ -253,6 +256,11 @@ export interface ProductListBlockData {
     description?: string;
     limit?: number;
     show_download_button?: boolean;
+    cta_label?: string;
+    cta_href?: string | null;
+    banner_image?: string | null;
+    banner_image_srcset?: string | null;
+    banner_image_alt?: string;
 }
 
 export interface OperationListBlockData {
@@ -260,6 +268,9 @@ export interface OperationListBlockData {
     title: string;
     description?: string;
     show_map?: boolean;
+    banner_image?: string | null;
+    banner_image_srcset?: string | null;
+    banner_image_alt?: string;
 }
 
 export interface CertificationListBlockData {
@@ -274,6 +285,9 @@ export interface ContactInfoBlockData {
     title: string;
     description?: string;
     show_map?: boolean;
+    banner_image?: string | null;
+    banner_image_srcset?: string | null;
+    banner_image_alt?: string;
 }
 
 export interface ContactFormBlockData {
@@ -354,6 +368,11 @@ export type TranslationTree = {
 export type SiteMediaMap = Partial<
     Record<
         | 'hero_fallback'
+        | 'about_banner'
+        | 'products_banner'
+        | 'operations_banner'
+        | 'contact_banner'
+        | 'cta_banner'
         | 'product_fallback_1'
         | 'product_fallback_2'
         | 'product_fallback_3'
@@ -371,6 +390,15 @@ export interface SharedPageProps {
     locales: Locale[];
     translations: TranslationTree;
     siteMedia?: SiteMediaMap;
+    footer?: {
+        id?: number;
+        type?: string;
+        section_key?: string;
+        data?: {
+            description?: string;
+            copyright_text?: string;
+        };
+    } | null;
     company: SharedCompany;
     navigation: SharedNavigation;
     contactSubmitUrl?: string;

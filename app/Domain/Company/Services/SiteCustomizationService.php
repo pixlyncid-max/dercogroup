@@ -27,6 +27,31 @@ class SiteCustomizationService
                 'description' => 'Digunakan sebagai gambar latar hero atau banner utama jika blok belum memiliki foto khusus.',
                 'default' => '/images/placeholders/hero-excavator-1280.webp',
             ],
+            'about_banner' => [
+                'label' => 'Gambar Banner Halaman Tentang Kami',
+                'description' => 'Digunakan sebagai banner atas halaman Tentang Kami jika blok belum mengatur foto khusus.',
+                'default' => '/images/placeholders/aerial-pit-1280.webp',
+            ],
+            'products_banner' => [
+                'label' => 'Gambar Banner Halaman Produk',
+                'description' => 'Digunakan sebagai banner atas halaman Produk jika blok belum mengatur foto khusus.',
+                'default' => '/images/placeholders/coal-stockpile-1280.webp',
+            ],
+            'operations_banner' => [
+                'label' => 'Gambar Banner Halaman Operasi',
+                'description' => 'Digunakan sebagai banner atas halaman Operasi jika blok belum mengatur foto khusus.',
+                'default' => '/images/placeholders/barge-jetty-1280.webp',
+            ],
+            'contact_banner' => [
+                'label' => 'Gambar Banner Halaman Kontak',
+                'description' => 'Digunakan sebagai banner atas halaman Kontak jika blok belum mengatur foto khusus.',
+                'default' => '/images/placeholders/aerial-pit-1280.webp',
+            ],
+            'cta_banner' => [
+                'label' => 'Gambar Latar Banner Ajakan (CTA)',
+                'description' => 'Digunakan sebagai latar belakang banner CTA apabila blok CTA belum mengatur gambar khusus.',
+                'default' => '/images/placeholders/coal-stockpile-1280.webp',
+            ],
             'product_fallback_1' => [
                 'label' => 'Gambar Kartu Produk — Slot 1',
                 'description' => 'Gambar bawaan untuk kartu produk pertama bila produk belum mengunggah foto sendiri.',

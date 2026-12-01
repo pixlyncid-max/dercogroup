@@ -235,7 +235,7 @@ export function Layout({ children }: HoldingLayoutProps) {
                         <div className="md:col-span-5 space-y-5">
                             <Logo company={company} on="dark" size={44} />
                             <p className="max-w-[44ch] text-sm leading-6 text-muted-on-dark">
-                                {company?.about_short || company?.tagline}
+                                {props.footer?.data?.description || company?.about_short || company?.tagline}
                             </p>
                         </div>
 
@@ -266,8 +266,8 @@ export function Layout({ children }: HoldingLayoutProps) {
 
                     <div className="flex flex-col gap-4 pt-8 text-xs text-muted-on-dark md:flex-row md:items-center md:justify-between">
                         <p>
-                            © {currentYear} {company?.name ?? 'PT Derco Bara Energy'}.{' '}
-                            {t('footer.rights_reserved')}
+                            {props.footer?.data?.copyright_text ||
+                                `© ${currentYear} ${company?.name ?? 'PT Derco Bara Energy'}. ${t('footer.rights_reserved')}`}
                         </p>
 
                         {subsidiaries.length > 0 ? (

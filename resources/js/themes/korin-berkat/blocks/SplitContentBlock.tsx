@@ -1,8 +1,8 @@
-import { Link } from '@inertiajs/react';
+import { Link, usePage } from '@inertiajs/react';
 import { ArrowUpRight } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 import { useRef } from 'react';
-import type { SplitContentBlockData } from '@/core';
+import type { SharedPageProps, SplitContentBlockData } from '@/core';
 import { Container, Heading, Image, Prose, Section } from '@/ui';
 import { GoldRule } from '../GoldRule';
 import { useGsapParallax, useGsapStagger } from '../useKorinBerkatMotion';
@@ -18,6 +18,7 @@ export interface SplitContentBlockProps {
  * parallax banner above the crisp white narrative split with diagonal gold photo accent.
  */
 export function SplitContentBlock({ data, isFirstBlock = false }: SplitContentBlockProps) {
+    const { props } = usePage<SharedPageProps>();
     const prefersReducedMotion = Boolean(useReducedMotion());
     const bannerRef = useRef<HTMLDivElement | null>(null);
     const bannerBgRef = useRef<HTMLDivElement | null>(null);
@@ -27,6 +28,10 @@ export function SplitContentBlock({ data, isFirstBlock = false }: SplitContentBl
     useGsapStagger(containerRef, { y: 24, stagger: 0.1, duration: 0.65 });
 
     const imageOnLeft = data.image_position === 'left';
+    const bannerImage =
+        data.image && !data.image.includes('placeholder-image.svg')
+            ? data.image
+            : props.siteMedia?.about_banner || '/images/placeholders/barge-jetty-1280.webp';
 
     return (
         <>
@@ -41,7 +46,7 @@ export function SplitContentBlock({ data, isFirstBlock = false }: SplitContentBl
                         className="pointer-events-none absolute inset-0 z-0 will-change-transform"
                     >
                         <img
-                            src="/images/placeholders/barge-jetty-1280.webp"
+                            src={bannerImage}
                             alt=""
                             className="h-full w-full object-cover object-center opacity-50"
                         />

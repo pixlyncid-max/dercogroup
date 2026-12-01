@@ -27,18 +27,9 @@ export function OperationListBlock({ data }: OperationListBlockProps) {
 
     const eyebrow = data.eyebrow || t('operations.activity_eyebrow');
     const title = data.title || t('operations.activity_title');
-    const description =
-        data.description ||
-        'Kami menjalankan kegiatan pertambangan dengan standar keselamatan tinggi, efisiensi operasional, serta kepedulian terhadap lingkungan. [PLACEHOLDER]';
+    const description = data.description || '';
 
-    const checklistItems =
-        operations.length > 0
-            ? operations.slice(0, 4).map((op) => op.name)
-            : [
-                  'Penambangan Terbuka (Open Pit Mining)',
-                  'Pengangkutan dan Hauling',
-                  'Pengelolaan Lingkungan',
-              ];
+    const checklistItems = operations.map((op) => op.name).slice(0, 4);
 
     return (
         <section
@@ -101,20 +92,35 @@ export function OperationListBlock({ data }: OperationListBlockProps) {
                     {/* Right Column: 2x2 Photo Grid */}
                     <Reveal preset="fadeIn" className="lg:col-span-6">
                         <div className="grid grid-cols-2 gap-4">
-                            {OPERATION_GRID_IMAGES.map((imgSrc, idx) => (
-                                <div
-                                    key={idx}
-                                    className="overflow-hidden rounded-lg shadow-xs"
-                                >
-                                    <Image
-                                        src={imgSrc}
-                                        alt={`Aktivitas Operasi ${idx + 1}`}
-                                        ratio="4/3"
-                                        wrapperClassName="border-0 rounded-none h-full w-full"
-                                        className="h-full w-full object-cover transition-transform duration-300 hover:scale-105"
-                                    />
-                                </div>
-                            ))}
+                            {OPERATION_GRID_IMAGES.map((fallbackSrc, idx) => {
+                                const op = operations[idx];
+                                const siteMediaKey = op
+                                    ? (`operation_fallback_${op.type}` as keyof NonNullable<
+                                          SharedPageProps['siteMedia']
+                                      >)
+                                    : undefined;
+                                const imgSrc =
+                                    (op?.image_url && !op.image_url.includes('placeholder-image.svg')
+                                        ? op.image_url
+                                        : null) ||
+                                    (siteMediaKey ? props.siteMedia?.[siteMediaKey] : null) ||
+                                    fallbackSrc;
+
+                                return (
+                                    <div
+                                        key={idx}
+                                        className="overflow-hidden rounded-lg shadow-xs"
+                                    >
+                                        <Image
+                                            src={imgSrc}
+                                            alt={op?.image_alt || op?.name || `${title} ${idx + 1}`}
+                                            ratio="4/3"
+                                            wrapperClassName="border-0 rounded-none h-full w-full"
+                                            className="h-full w-full object-cover transition-transform duration-300 hover:scale-105"
+                                        />
+                                    </div>
+                                );
+                            })}
                         </div>
                     </Reveal>
                 </div>

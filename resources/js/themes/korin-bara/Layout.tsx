@@ -380,7 +380,8 @@ export function Layout({ children }: KorinBaraLayoutProps) {
                     {/* Bottom Row: Dynamic Copyright Text */}
                     <div className="pt-8 text-center text-xs text-slate-400">
                         <p>
-                            &copy; {new Date().getFullYear()} {company?.name ?? 'PT Korin Bara Energy'}. {t('footer.all_rights_reserved')}
+                            {props.footer?.data?.copyright_text ||
+                                `© ${new Date().getFullYear()} ${company?.name ?? 'PT Korin Bara Energy'}. ${t('footer.all_rights_reserved')}`}
                         </p>
                     </div>
                 </Container>

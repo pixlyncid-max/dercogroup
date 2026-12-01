@@ -47,6 +47,17 @@ class EditCompanyProfile extends EditTenantProfile
                         FilamentTranslatable::textInput('tagline', 'Tagline / Slogan Perusahaan', false),
                         FilamentTranslatable::textarea('about_short', 'Deskripsi Singkat Profil', false, 3),
                     ]),
+                Section::make('Gambar Utama & Kartu Bisnis Perusahaan')
+                    ->description('Foto representatif perusahaan yang tampil pada kartu unit bisnis di website Holding (Beranda & Bisnis Kami) serta banner profil.')
+                    ->schema([
+                        FileUpload::make('featured_image_path')
+                            ->label('Gambar Utama Perusahaan')
+                            ->image()
+                            ->disk('public')
+                            ->directory('company-featured')
+                            ->helperText('Disarankan rasio 4:3 atau 16:9 (min. lebar 1200px). Kosongkan untuk menggunakan gambar bawaan.'),
+                        FilamentTranslatable::textInput('featured_image_alt', 'Teks Alternatif Gambar Utama (Alt Text)', false),
+                    ]),
                 Section::make('Pengaturan Kontak & Notifikasi Formulir')
                     ->description('Alamat email penerima notifikasi saat ada pesan masuk pada situs.')
                     ->schema([
@@ -118,6 +129,12 @@ class EditCompanyProfile extends EditTenantProfile
         $ogSetting = $reader->get('seo_og_image', null, $tenant);
         $data['seo_og_image'] = is_array($ogSetting) ? ($ogSetting['path'] ?? null) : null;
 
+        $featuredSetting = $reader->get('featured_image', null, $tenant);
+        $data['featured_image_path'] = is_array($featuredSetting) ? ($featuredSetting['path'] ?? null) : null;
+        $data['featured_image_alt'] = is_array($featuredSetting['alt'] ?? null)
+            ? $featuredSetting['alt']
+            : ['id' => '', 'en' => ''];
+
         return $data;
     }
 
@@ -150,6 +167,14 @@ class EditCompanyProfile extends EditTenantProfile
         if (array_key_exists('seo_og_image', $data)) {
             $reader->set('seo_og_image', ['path' => $data['seo_og_image']], 'seo', $record);
             unset($data['seo_og_image']);
+        }
+
+        if (array_key_exists('featured_image_path', $data) || array_key_exists('featured_image_alt', $data)) {
+            $reader->set('featured_image', [
+                'path' => $data['featured_image_path'] ?? null,
+                'alt' => is_array($data['featured_image_alt'] ?? null) ? $data['featured_image_alt'] : ['id' => '', 'en' => ''],
+            ], 'media', $record);
+            unset($data['featured_image_path'], $data['featured_image_alt']);
         }
 
         $record->update($data);

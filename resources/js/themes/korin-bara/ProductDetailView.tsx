@@ -1,6 +1,6 @@
-import { Link } from '@inertiajs/react';
+import { Link, usePage } from '@inertiajs/react';
 import { ArrowLeft, ArrowRight, Download } from 'lucide-react';
-import { useLocale, useProductUrls, type ProductData } from '@/core';
+import { useLocale, useProductUrls, type ProductData, type SharedPageProps } from '@/core';
 import { Container, Image, Prose, Reveal } from '@/ui';
 
 export interface ProductDetailViewProps {
@@ -14,13 +14,17 @@ export function ProductDetailView({
     productsPageUrl,
     contactPageUrl,
 }: ProductDetailViewProps) {
+    const { props } = usePage<SharedPageProps>();
     const { t } = useLocale();
     const { catalogUrl, inquireUrl } = useProductUrls({
         productsPageUrl,
         contactPageUrl,
     });
 
-    const widePhoto = product.image_url || '/images/placeholders/coal-stockpile-1280.webp';
+    const widePhoto =
+        product.image_url ||
+        props.siteMedia?.product_fallback_1 ||
+        '/images/placeholders/coal-stockpile-1280.webp';
 
     return (
         <section className="py-12 lg:py-16 bg-white border-b border-line">

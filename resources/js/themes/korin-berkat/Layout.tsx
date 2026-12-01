@@ -290,7 +290,7 @@ export function Layout({ children }: KorinBerkatLayoutProps) {
                         <div className="lg:col-span-5 space-y-5 lg:border-r lg:border-white/10 lg:pr-8">
                             <Logo company={company} on="dark" size={44} />
                             <p className="max-w-[42ch] text-sm leading-6 text-muted-on-dark">
-                                {company?.about_short || company?.tagline}
+                                {props.footer?.data?.description || company?.about_short || company?.tagline}
                             </p>
                             <div className="pt-1">
                                 <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-accent-on-dark">
@@ -388,7 +388,8 @@ export function Layout({ children }: KorinBerkatLayoutProps) {
 
                     <div className="mt-12 flex flex-col gap-4 border-t border-white/10 pt-7 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between">
                         <p>
-                            {`© ${new Date().getFullYear()} ${company?.name ?? 'PT Korin Berkat Energy'}. ${t('footer.rights_reserved')}`}
+                            {props.footer?.data?.copyright_text ||
+                                `© ${new Date().getFullYear()} ${company?.name ?? 'PT Korin Berkat Energy'}. ${t('footer.rights_reserved')}`}
                         </p>
                         <LanguageSwitch tone="dark" />
                     </div>

@@ -31,7 +31,7 @@ export function HeroBlock({ data }: HeroBlockProps) {
     const heroImage =
         data.image && !data.image.includes('placeholder-image.svg')
             ? data.image
-            : '/images/placeholders/barge-jetty-1280.webp';
+            : props.siteMedia?.hero_fallback || '/images/placeholders/barge-jetty-1280.webp';
 
     return (
         <section

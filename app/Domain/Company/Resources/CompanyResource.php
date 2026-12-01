@@ -6,6 +6,7 @@ namespace App\Domain\Company\Resources;
 
 use App\Domain\Company\Actions\ResolveCompanyLogo;
 use App\Domain\Company\Models\Company;
+use App\Domain\Company\Services\CompanySettingsReader;
 use App\Domain\Contact\Resources\CompanyContactResource;
 use App\Domain\Page\Actions\PageResolver;
 use App\Support\ImageSource;
@@ -38,8 +39,18 @@ class CompanyResource extends JsonResource
             ? "/{$locale}"
             : "/{$locale}/{$businessSegment}/{$this->slug}";
 
-        $featuredPath = self::DEFAULT_FEATURED_IMAGES[$this->slug] ?? '/images/placeholders/coal-stockpile-1280.webp';
+        $featuredSetting = app(CompanySettingsReader::class)->get('featured_image', null, $this->resource);
+        $customFeaturedPath = is_array($featuredSetting) && is_string($featuredSetting['path'] ?? null) && trim($featuredSetting['path']) !== ''
+            ? trim($featuredSetting['path'])
+            : null;
+        $featuredPath = $customFeaturedPath ?? (self::DEFAULT_FEATURED_IMAGES[$this->slug] ?? '/images/placeholders/coal-stockpile-1280.webp');
         $featuredSource = ImageSource::resolve($featuredPath);
+
+        $customAltMap = is_array($featuredSetting['alt'] ?? null) ? $featuredSetting['alt'] : [];
+        $featuredAlt = trim((string) ($customAltMap[$locale] ?? $customAltMap['id'] ?? $customAltMap['en'] ?? ''));
+        if ($featuredAlt === '') {
+            $featuredAlt = $this->name;
+        }
 
         return [
             'id' => $this->id,
@@ -55,7 +66,7 @@ class CompanyResource extends JsonResource
             'logo' => app(ResolveCompanyLogo::class)->execute($this->resource),
             'featured_image_url' => $featuredSource['url'],
             'featured_image_srcset' => $featuredSource['srcset'],
-            'featured_image_alt' => "{$this->name} [PLACEHOLDER]",
+            'featured_image_alt' => $featuredAlt,
             'url' => $url,
             'stats' => $this->relationLoaded('stats')
                 ? CompanyStatResource::collection($this->stats)->resolve()

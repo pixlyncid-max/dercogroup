@@ -1,6 +1,6 @@
-import { Link } from '@inertiajs/react';
+import { Link, usePage } from '@inertiajs/react';
 import { ArrowRight } from 'lucide-react';
-import type { SplitContentBlockData } from '@/core';
+import type { SharedPageProps, SplitContentBlockData } from '@/core';
 import { Container, Image, Reveal } from '@/ui';
 
 export interface SplitContentBlockProps {
@@ -9,7 +9,11 @@ export interface SplitContentBlockProps {
 }
 
 export function SplitContentBlock({ data }: SplitContentBlockProps) {
-    const splitImage = data.image || '/images/placeholders/aerial-pit-1280.webp';
+    const { props } = usePage<SharedPageProps>();
+    const splitImage =
+        (data.image && !data.image.includes('placeholder-image.svg') ? data.image : null) ||
+        props.siteMedia?.about_banner ||
+        '/images/placeholders/aerial-pit-1280.webp';
     const isImageLeft = data.image_position === 'left';
     const hasOffsetBorder = !isImageLeft; // Offset border on right-side photo (Tentang Kami)
 

@@ -1,6 +1,6 @@
 {
-  "_theme-holding-h4v4BOXB.js": {
-    "file": "assets/theme-holding-h4v4BOXB.js",
+  "_theme-holding-CXEH28Bu.js": {
+    "file": "assets/theme-holding-CXEH28Bu.js",
     "name": "theme-holding",
     "isDynamicEntry": true,
     "imports": [
@@ -244,7 +244,7 @@
     "src": "node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-vietnamese-700-normal.woff2"
   },
   "resources/css/app.css": {
-    "file": "assets/app-DdjnDMYN.css",
+    "file": "assets/app-BRzIyVgr.css",
     "src": "resources/css/app.css",
     "isEntry": true,
     "name": "app",
@@ -262,18 +262,18 @@
     ]
   },
   "resources/js/app.tsx": {
-    "file": "assets/app-ChYa6Bpq.js",
+    "file": "assets/app-DlwJ8zDN.js",
     "name": "app",
     "src": "resources/js/app.tsx",
     "isEntry": true,
     "imports": [
       "_vendor-react-Cl5OSeng.js",
-      "_theme-holding-h4v4BOXB.js",
+      "_theme-holding-CXEH28Bu.js",
       "_vendor-motion-CFgCXzNT.js",
       "_vendor-icons-DWQ6m3qN.js"
     ],
     "dynamicImports": [
-      "_theme-holding-h4v4BOXB.js",
+      "_theme-holding-CXEH28Bu.js",
       "resources/js/themes/korin-berkat/index.ts",
       "resources/js/themes/korin-bara/index.ts",
       "resources/js/themes/beramal/index.ts",
@@ -282,7 +282,7 @@
       "resources/js/pages/ThemedPage.tsx"
     ],
     "css": [
-      "assets/app-DdjnDMYN.css"
+      "assets/app-BRzIyVgr.css"
     ],
     "assets": [
       "assets/manrope-cyrillic-ext-wght-normal-C8S-KRRz.woff2",
@@ -342,19 +342,19 @@
     ]
   },
   "resources/js/pages/Error.tsx": {
-    "file": "assets/Error-CXgKINj1.js",
+    "file": "assets/Error-CfaJGFQc.js",
     "name": "Error",
     "src": "resources/js/pages/Error.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_vendor-react-Cl5OSeng.js",
-      "_theme-holding-h4v4BOXB.js",
+      "_theme-holding-CXEH28Bu.js",
       "resources/js/app.tsx",
       "_vendor-icons-DWQ6m3qN.js",
       "_vendor-motion-CFgCXzNT.js"
     ],
     "css": [
-      "assets/app-DdjnDMYN.css"
+      "assets/app-BRzIyVgr.css"
     ],
     "assets": [
       "assets/manrope-cyrillic-ext-wght-normal-C8S-KRRz.woff2",
@@ -414,31 +414,31 @@
     ]
   },
   "resources/js/pages/Home.tsx": {
-    "file": "assets/Home-B-_0SK-B.js",
+    "file": "assets/Home-jfWRDvej.js",
     "name": "Home",
     "src": "resources/js/pages/Home.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_vendor-react-Cl5OSeng.js",
-      "_theme-holding-h4v4BOXB.js",
+      "_theme-holding-CXEH28Bu.js",
       "_vendor-motion-CFgCXzNT.js",
       "_vendor-icons-DWQ6m3qN.js"
     ]
   },
   "resources/js/pages/ThemedPage.tsx": {
-    "file": "assets/ThemedPage-BQuEYA8e.js",
+    "file": "assets/ThemedPage-CwQzbFSv.js",
     "name": "ThemedPage",
     "src": "resources/js/pages/ThemedPage.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_vendor-react-Cl5OSeng.js",
       "_vendor-motion-CFgCXzNT.js",
-      "_theme-holding-h4v4BOXB.js",
+      "_theme-holding-CXEH28Bu.js",
       "resources/js/app.tsx",
       "_vendor-icons-DWQ6m3qN.js"
     ],
     "css": [
-      "assets/app-DdjnDMYN.css"
+      "assets/app-BRzIyVgr.css"
     ],
     "assets": [
       "assets/manrope-cyrillic-ext-wght-normal-C8S-KRRz.woff2",
@@ -498,37 +498,37 @@
     ]
   },
   "resources/js/themes/beramal/index.ts": {
-    "file": "assets/theme-beramal-Bo85fGps.js",
+    "file": "assets/theme-beramal-BhnOdlhz.js",
     "name": "theme-beramal",
     "src": "resources/js/themes/beramal/index.ts",
     "isDynamicEntry": true,
     "imports": [
       "_vendor-react-Cl5OSeng.js",
-      "_theme-holding-h4v4BOXB.js",
+      "_theme-holding-CXEH28Bu.js",
       "_vendor-motion-CFgCXzNT.js",
       "_vendor-icons-DWQ6m3qN.js"
     ]
   },
   "resources/js/themes/korin-bara/index.ts": {
-    "file": "assets/theme-korin-bara-CGsOdZLO.js",
+    "file": "assets/theme-korin-bara-xLN6du3p.js",
     "name": "theme-korin-bara",
     "src": "resources/js/themes/korin-bara/index.ts",
     "isDynamicEntry": true,
     "imports": [
       "_vendor-react-Cl5OSeng.js",
-      "_theme-holding-h4v4BOXB.js",
+      "_theme-holding-CXEH28Bu.js",
       "_vendor-motion-CFgCXzNT.js",
       "_vendor-icons-DWQ6m3qN.js"
     ]
   },
   "resources/js/themes/korin-berkat/index.ts": {
-    "file": "assets/theme-korin-berkat-Dq1vJw1k.js",
+    "file": "assets/theme-korin-berkat-i0gUgTT_.js",
     "name": "theme-korin-berkat",
     "src": "resources/js/themes/korin-berkat/index.ts",
     "isDynamicEntry": true,
     "imports": [
       "_vendor-react-Cl5OSeng.js",
-      "_theme-holding-h4v4BOXB.js",
+      "_theme-holding-CXEH28Bu.js",
       "_vendor-motion-CFgCXzNT.js",
       "_vendor-icons-DWQ6m3qN.js"
     ]

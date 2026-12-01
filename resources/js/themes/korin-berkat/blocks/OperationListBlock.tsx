@@ -97,7 +97,13 @@ export function OperationListBlock({ data, isFirstBlock = false }: OperationList
                         className="pointer-events-none absolute inset-0 z-0 will-change-transform"
                     >
                         <img
-                            src="/images/placeholders/barge-jetty-1280.webp"
+                            src={
+                                (data.banner_image && !data.banner_image.includes('placeholder-image.svg')
+                                    ? data.banner_image
+                                    : null) ||
+                                props.siteMedia?.operations_banner ||
+                                '/images/placeholders/barge-jetty-1280.webp'
+                            }
                             alt=""
                             className="h-full w-full object-cover object-center opacity-50"
                         />
@@ -255,10 +261,15 @@ export function OperationListBlock({ data, isFirstBlock = false }: OperationList
                             }`}
                         >
                             {operations.map((op, idx) => {
+                                const siteMediaKey =
+                                    `operation_fallback_${op.type}` as keyof NonNullable<
+                                        SharedPageProps['siteMedia']
+                                    >;
                                 const opImage =
                                     op.image_url && !op.image_url.includes('placeholder-image.svg')
                                         ? op.image_url
-                                        : OPERATION_FALLBACK_IMAGES[
+                                        : props.siteMedia?.[siteMediaKey] ||
+                                          OPERATION_FALLBACK_IMAGES[
                                               idx % OPERATION_FALLBACK_IMAGES.length
                                           ];
 

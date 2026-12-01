@@ -13,7 +13,7 @@ export function MissionListBlock({ data }: MissionListBlockProps) {
     const visionQuote =
         data.vision ||
         (data as { vision_quote?: string }).vision_quote ||
-        '"Menjadi perusahaan tambang batubara terkemuka di Indonesia yang berkelanjutan." [PLACEHOLDER]';
+        '';
 
     return (
         <section

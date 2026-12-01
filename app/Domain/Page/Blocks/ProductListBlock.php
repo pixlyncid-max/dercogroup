@@ -23,6 +23,7 @@ class ProductListBlock extends Block
             ['name' => 'show_download_button', 'type' => 'boolean', 'label' => 'Tampilkan Tombol Unduh Spesifikasi', 'default' => true],
             ['name' => 'cta_label', 'type' => 'translatable_text', 'label' => 'Label Tombol Selengkapnya'],
             ['name' => 'cta_href', 'type' => 'link', 'label' => 'Tautan Tombol Selengkapnya'],
+            ['name' => 'banner_image', 'type' => 'image', 'label' => 'Gambar Banner Halaman Produk (Opsional)'],
         ];
     }
 }

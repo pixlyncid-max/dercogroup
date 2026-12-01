@@ -20,6 +20,7 @@ class ContactInfoBlock extends Block
             ['name' => 'title', 'type' => 'translatable_text', 'label' => 'Judul Informasi Kontak', 'required' => true],
             ['name' => 'description', 'type' => 'translatable_textarea', 'label' => 'Deskripsi Pengantar'],
             ['name' => 'show_map', 'type' => 'boolean', 'label' => 'Tampilkan Peta Lokasi Statis', 'default' => true],
+            ['name' => 'banner_image', 'type' => 'image', 'label' => 'Gambar Banner Halaman Kontak (Opsional)'],
         ];
     }
 }

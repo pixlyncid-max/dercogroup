@@ -59,7 +59,13 @@ export function ProductListBlock({ data, isFirstBlock = false }: ProductListBloc
                         className="pointer-events-none absolute inset-0 z-0 will-change-transform"
                     >
                         <img
-                            src="/images/placeholders/coal-stockpile-1280.webp"
+                            src={
+                                (data.banner_image && !data.banner_image.includes('placeholder-image.svg')
+                                    ? data.banner_image
+                                    : null) ||
+                                props.siteMedia?.products_banner ||
+                                '/images/placeholders/coal-stockpile-1280.webp'
+                            }
                             alt=""
                             className="h-full w-full object-cover object-center opacity-50"
                         />

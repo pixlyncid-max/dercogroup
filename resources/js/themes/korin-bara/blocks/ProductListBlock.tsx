@@ -75,7 +75,9 @@ export function ProductListBlock({ data }: ProductListBlockProps) {
             <Container className="space-y-24">
                 {displayProducts.map((product, pIdx) => {
                     const productImage =
-                        product.image_url || '/images/placeholders/coal-stockpile-1280.webp';
+                        product.image_url ||
+                        props.siteMedia?.product_fallback_1 ||
+                        '/images/placeholders/coal-stockpile-1280.webp';
                     const detailHref = product.url || '#';
 
                     // 4 general specs

@@ -22,6 +22,7 @@ class CtaBannerBlock extends Block
             ['name' => 'phone', 'type' => 'text', 'label' => 'Nomor Telepon Utama'],
             ['name' => 'cta_label', 'type' => 'translatable_text', 'label' => 'Label Tombol', 'required' => true],
             ['name' => 'cta_href', 'type' => 'link', 'label' => 'Tautan Tombol', 'required' => true],
+            ['name' => 'image', 'type' => 'image', 'label' => 'Gambar Latar Banner (Opsional)'],
         ];
     }
 }

@@ -20,6 +20,7 @@ class OperationListBlock extends Block
             ['name' => 'title', 'type' => 'translatable_text', 'label' => 'Judul Section Operasi', 'required' => true],
             ['name' => 'description', 'type' => 'translatable_textarea', 'label' => 'Deskripsi Pengantar'],
             ['name' => 'show_map', 'type' => 'boolean', 'label' => 'Tampilkan Visual Peta Koordinat', 'default' => true],
+            ['name' => 'banner_image', 'type' => 'image', 'label' => 'Gambar Banner Halaman Operasi (Opsional)'],
         ];
     }
 }

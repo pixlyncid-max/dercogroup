@@ -7,6 +7,7 @@ namespace App\Filament\Resources;
 use App\Domain\Company\Enums\CompanyStatus;
 use App\Domain\Company\Enums\CompanyTheme;
 use App\Domain\Company\Models\Company;
+use App\Domain\Company\Services\CompanySettingsReader;
 use App\Domain\Page\Actions\PageResolver;
 use App\Domain\Page\Enums\PageKey;
 use App\Filament\Resources\CompanyResource\Pages\ManageCompanies;
@@ -100,6 +101,13 @@ class CompanyResource extends Resource
                     ->directory('logos')
                     ->dehydrated(false),
                 FilamentTranslatable::textInput('logo_alt', 'Teks Alternatif Logo (Wajib untuk Aksesibilitas)', true),
+                FileUpload::make('featured_image_path')
+                    ->label('Gambar Utama / Kartu Bisnis (Opsional)')
+                    ->image()
+                    ->disk('public')
+                    ->directory('company-featured')
+                    ->helperText('Tampil pada kartu unit bisnis di website Holding (Beranda & Bisnis Kami).'),
+                FilamentTranslatable::textInput('featured_image_alt', 'Teks Alternatif Gambar Utama (Alt Text)', false),
             ]);
     }
 
@@ -150,7 +158,32 @@ class CompanyResource extends Resource
                         return url(app(PageResolver::class)->pageUrl($record, $homePage, 'id', true));
                     })
                     ->openUrlInNewTab(),
-                EditAction::make(),
+                EditAction::make()
+                    ->mutateRecordDataUsing(function (array $data, Company $record): array {
+                        $featuredSetting = app(CompanySettingsReader::class)->get('featured_image', null, $record);
+                        $data['featured_image_path'] = is_array($featuredSetting) ? ($featuredSetting['path'] ?? null) : null;
+                        $data['featured_image_alt'] = is_array($featuredSetting['alt'] ?? null)
+                            ? $featuredSetting['alt']
+                            : ['id' => '', 'en' => ''];
+
+                        return $data;
+                    })
+                    ->using(function (Company $record, array $data): Company {
+                        $featuredPath = $data['featured_image_path'] ?? null;
+                        $featuredAlt = is_array($data['featured_image_alt'] ?? null)
+                            ? $data['featured_image_alt']
+                            : ['id' => '', 'en' => ''];
+                        unset($data['featured_image_path'], $data['featured_image_alt']);
+
+                        $record->update($data);
+
+                        app(CompanySettingsReader::class)->set('featured_image', [
+                            'path' => $featuredPath,
+                            'alt' => $featuredAlt,
+                        ], 'media', $record);
+
+                        return $record;
+                    }),
                 DeleteAction::make()
                     ->requiresConfirmation()
                     ->modalHeading('Hapus Perusahaan')
