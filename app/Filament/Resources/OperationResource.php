@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Filament\Resources;
 
+use App\Domain\Company\Models\Company;
 use App\Domain\Company\Traits\HasAdaptiveTenantNavigation;
 use App\Domain\Operation\Enums\OperationType;
 use App\Domain\Operation\Models\Operation;
@@ -34,16 +35,20 @@ class OperationResource extends Resource
 
     protected static ?string $model = Operation::class;
 
-    protected static bool $shouldRegisterNavigation = false;
+    protected static bool $shouldRegisterNavigation = true;
 
     public static function shouldRegisterNavigation(): bool
     {
-        return false;
+        $tenant = Filament::getTenant();
+
+        return $tenant instanceof Company && $tenant->hasPage(PageKey::Operations);
     }
 
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-map-pin';
 
-    protected static string|UnitEnum|null $navigationGroup = 'Konten Operasional';
+    protected static string|UnitEnum|null $navigationGroup = 'Data & Konten';
+
+    protected static ?string $navigationLabel = 'Lokasi & Operasi';
 
     protected static ?string $modelLabel = 'Operasi & Lokasi';
 

@@ -30,22 +30,24 @@ class CompanyContactResource extends Resource
 {
     protected static ?string $model = CompanyContact::class;
 
-    protected static bool $shouldRegisterNavigation = false;
+    protected static bool $shouldRegisterNavigation = true;
 
     public static function shouldRegisterNavigation(): bool
     {
-        return false;
+        return true;
     }
 
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-phone';
 
-    protected static string|UnitEnum|null $navigationGroup = 'Komunikasi & Pesan';
+    protected static string|UnitEnum|null $navigationGroup = 'Data & Konten';
+
+    protected static ?string $navigationLabel = 'Kontak Kantor';
 
     protected static ?string $modelLabel = 'Kontak Perusahaan';
 
     protected static ?string $pluralModelLabel = 'Kontak Perusahaan';
 
-    protected static ?int $navigationSort = 1;
+    protected static ?int $navigationSort = 4;
 
     public static function form(Schema $schema): Schema
     {

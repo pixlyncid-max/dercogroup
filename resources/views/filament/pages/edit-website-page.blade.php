@@ -24,6 +24,26 @@
             unsaved: false,
             previewOpen: @entangle('showPreview'),
             device: @entangle('previewDevice'),
+            openSection: @js($sections[0]['section_key'] ?? null),
+            expandAll: false,
+            isOpen(key) {
+                return this.expandAll || this.openSection === key;
+            },
+            toggleSection(key) {
+                if (this.expandAll) {
+                    this.expandAll = false;
+                    this.openSection = key;
+                    return;
+                }
+                this.openSection = this.openSection === key ? null : key;
+            },
+            jumpTo(key) {
+                this.openSection = key;
+                this.$nextTick(() => {
+                    const el = document.getElementById('section-' + key);
+                    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                });
+            },
             init() {
                 window.addEventListener('beforeunload', (e) => {
                     if (this.unsaved) {
@@ -142,7 +162,7 @@
                     <button type="button"
                             wire:click="$set('locale', 'id')"
                             class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all {{ $locale === 'id' ? 'bg-slate-900 text-white font-bold shadow-sm' : 'text-slate-600 hover:text-slate-900' }}">
-                        <span>🇮🇩 Bahasa Indonesia</span>
+                        <span>Bahasa Indonesia</span>
                         @if ($emptyId > 0)
                             <span class="px-1.5 py-0.2 rounded-full text-[10px] bg-amber-100 text-amber-800 font-semibold">{{ $emptyId }} kosong</span>
                         @endif
@@ -150,7 +170,7 @@
                     <button type="button"
                             wire:click="$set('locale', 'en')"
                             class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all {{ $locale === 'en' ? 'bg-slate-900 text-white font-bold shadow-sm' : 'text-slate-600 hover:text-slate-900' }}">
-                        <span>🇬🇧 English</span>
+                        <span>English</span>
                         @if ($emptyEn > 0)
                             <span class="px-1.5 py-0.2 rounded-full text-[10px] bg-amber-100 text-amber-800 font-semibold">{{ $emptyEn }} kosong</span>
                         @endif
@@ -166,7 +186,7 @@
         <div x-show="previewOpen" x-cloak class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 shadow-md p-4 transition-all">
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3 border-b border-slate-100 dark:border-white/10">
                 <div class="flex items-center gap-2">
-                    <div class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></div>
+                    <div class="w-2.5 h-2.5 rounded-full bg-emerald-500"></div>
                     <h3 class="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider">
                         Live Preview Website (Mode Draft)
                     </h3>
@@ -235,41 +255,82 @@
             </div>
         </div>
 
-        {{-- 5.4 Kartu-Kartu Form per Section --}}
-        <div class="space-y-6">
-            @foreach ($sections as $section)
+        {{-- 5.4 Peta Bagian Halaman (Navigasi Cepat untuk Pemula) --}}
+        @if (count($sections) > 1)
+            <div class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 p-3.5 sm:px-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mr-1.5">
+                        Bagian Halaman:
+                    </span>
+                    @foreach ($sections as $idx => $secItem)
+                        @php $itemKey = $secItem['section_key']; @endphp
+                        <button type="button"
+                                @click="jumpTo('{{ $itemKey }}')"
+                                :class="isOpen('{{ $itemKey }}') ? 'bg-slate-900 text-white border-slate-900' : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'"
+                                class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-xs font-medium transition-colors cursor-pointer">
+                            <span class="text-[10px] opacity-70 tabular-nums">{{ str_pad((string) ($idx + 1), 2, '0', STR_PAD_LEFT) }}</span>
+                            <span>{{ $secItem['label'] }}</span>
+                        </button>
+                    @endforeach
+                </div>
+
+                <button type="button"
+                        @click="expandAll = !expandAll"
+                        class="self-start lg:self-auto shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-medium text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer">
+                    <span x-text="expandAll ? 'Ringkas Semua Bagian' : 'Buka Semua Bagian'"></span>
+                </button>
+            </div>
+        @endif
+
+        {{-- 5.5 Kartu-Kartu Form per Section (Accordion) --}}
+        <div class="space-y-4">
+            @foreach ($sections as $sectionIndex => $section)
                 @php
                     $secKey = $section['section_key'];
                     $blockType = $section['block_type'];
                     $blockClass = \App\Domain\Page\Blocks\BlockRegistry::for($blockType);
                     $fields = $blockClass::fields();
                     $isToggled = $this->visibility[$secKey] ?? true;
+                    $previewTitle = trim((string) ($this->formData[$secKey]['title'][$locale] ?? $this->formData[$secKey]['title']['id'] ?? ''));
                 @endphp
 
-                <div wire:key="section-card-{{ $secKey }}"
-                     class="rounded-2xl bg-white dark:bg-slate-900 border transition-all duration-200 shadow-sm overflow-hidden {{ $isToggled ? 'border-slate-200/90 dark:border-white/10' : 'border-slate-200/50 bg-slate-50/50 opacity-70' }}">
-                    
-                    {{-- Card Header --}}
-                    <div class="p-5 sm:p-6 border-b border-slate-100 dark:border-white/5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                        <div class="space-y-1">
-                            <div class="flex items-center gap-2.5">
-                                <span class="w-2.5 h-2.5 rounded-full" style="background-color: {{ $accentColor }};"></span>
-                                <h2 class="text-base font-bold text-slate-900 dark:text-white">
-                                    {{ $section['label'] }}
-                                </h2>
-                                @if ($section['is_company_scoped'])
-                                    <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-blue-50 text-blue-700 dark:bg-blue-950/50 dark:text-blue-300 border border-blue-200">
-                                        Global Perusahaan
-                                    </span>
-                                @endif
+                <div id="section-{{ $secKey }}"
+                     wire:key="section-card-{{ $secKey }}"
+                     class="scroll-mt-36 rounded-2xl bg-white dark:bg-slate-900 border transition-all duration-200 shadow-xs overflow-hidden {{ $isToggled ? 'border-slate-200/90 dark:border-white/10' : 'border-slate-200/50 bg-slate-50/50 opacity-75' }}">
+
+                    {{-- Card Header (Clickable Accordion Trigger) --}}
+                    <div @click="toggleSection('{{ $secKey }}')"
+                         class="p-4 sm:px-6 sm:py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 cursor-pointer hover:bg-slate-50/60 dark:hover:bg-slate-800/40 transition-colors select-none"
+                         :class="isOpen('{{ $secKey }}') ? 'border-b border-slate-100 dark:border-white/5' : ''">
+                        <div class="flex items-start gap-3.5 min-w-0">
+                            <span class="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-xs font-bold text-white tabular-nums"
+                                  style="background-color: {{ $accentColor }};">
+                                {{ str_pad((string) ($sectionIndex + 1), 2, '0', STR_PAD_LEFT) }}
+                            </span>
+                            <div class="space-y-1 min-w-0">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <h2 class="text-base font-bold text-slate-900 dark:text-white">
+                                        {{ $section['label'] }}
+                                    </h2>
+                                    @if ($section['is_company_scoped'])
+                                        <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-blue-50 text-blue-700 dark:bg-blue-950/50 dark:text-blue-300 border border-blue-200">
+                                            Tampil di Semua Halaman
+                                        </span>
+                                    @endif
+                                </div>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">
+                                    {{ $section['help_text'] }}
+                                    @if ($previewTitle !== '')
+                                        <span x-show="!isOpen('{{ $secKey }}')" class="ml-1 text-slate-700 dark:text-slate-300 font-medium">
+                                            · "{{ \Illuminate\Support\Str::limit($previewTitle, 55) }}"
+                                        </span>
+                                    @endif
+                                </p>
                             </div>
-                            <p class="text-xs text-slate-500 dark:text-slate-400">
-                                {{ $section['help_text'] }}
-                            </p>
                         </div>
 
-                        {{-- Toggle Switch on Optional Sections --}}
-                        <div class="flex items-center gap-3 shrink-0">
+                        {{-- Toggle Switch + Expand Indicator --}}
+                        <div class="flex items-center gap-3 shrink-0" @click.stop>
                             @if ($section['is_toggleable'])
                                 <label class="relative inline-flex items-center cursor-pointer gap-2">
                                     <input type="checkbox"
@@ -277,20 +338,29 @@
                                            class="sr-only peer">
                                     <div class="w-10 h-5.5 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4.5 after:w-4.5 after:transition-all peer-checked:bg-emerald-500"></div>
                                     <span class="text-xs font-semibold {{ $isToggled ? 'text-slate-800' : 'text-slate-400' }}">
-                                        {{ $isToggled ? 'Tampil di Website' : 'Disembunyikan' }}
+                                        {{ $isToggled ? 'Tampil' : 'Disembunyikan' }}
                                     </span>
                                 </label>
                             @else
                                 <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 dark:bg-white/10 dark:text-slate-300">
-                                    Section Wajib
+                                    Wajib Tampil
                                 </span>
                             @endif
+
+                            <button type="button"
+                                    @click="toggleSection('{{ $secKey }}')"
+                                    class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-medium text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer">
+                                <span x-text="isOpen('{{ $secKey }}') ? 'Tutup' : 'Edit'"></span>
+                                <svg class="w-3.5 h-3.5 transition-transform duration-200" :class="isOpen('{{ $secKey }}') ? 'rotate-180' : ''" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                </svg>
+                            </button>
                         </div>
                     </div>
 
                     {{-- Card Body --}}
                     @if ($isToggled)
-                        <div class="p-5 sm:p-6 space-y-6">
+                        <div x-show="isOpen('{{ $secKey }}')" x-cloak class="p-5 sm:p-6 space-y-6">
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 @foreach ($fields as $field)
                                     @php

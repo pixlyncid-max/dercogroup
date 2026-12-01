@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Filament\Resources;
 
+use App\Domain\Company\Models\Company;
 use App\Domain\Company\Traits\HasAdaptiveTenantNavigation;
 use App\Domain\Page\Enums\PageKey;
 use App\Domain\Product\Models\Product;
@@ -34,16 +35,20 @@ class ProductResource extends Resource
 
     protected static ?string $model = Product::class;
 
-    protected static bool $shouldRegisterNavigation = false;
+    protected static bool $shouldRegisterNavigation = true;
 
     public static function shouldRegisterNavigation(): bool
     {
-        return false;
+        $tenant = Filament::getTenant();
+
+        return $tenant instanceof Company && $tenant->hasPage(PageKey::Products);
     }
 
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-cube';
 
-    protected static string|UnitEnum|null $navigationGroup = 'Konten Operasional';
+    protected static string|UnitEnum|null $navigationGroup = 'Data & Konten';
+
+    protected static ?string $navigationLabel = 'Produk & Layanan';
 
     protected static ?string $modelLabel = 'Produk & Spesifikasi';
 

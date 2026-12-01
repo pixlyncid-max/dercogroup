@@ -26,16 +26,20 @@ class CompanyStatResource extends Resource
 {
     protected static ?string $model = CompanyStat::class;
 
-    protected static bool $shouldRegisterNavigation = false;
+    protected static bool $shouldRegisterNavigation = true;
 
     public static function shouldRegisterNavigation(): bool
     {
-        return false;
+        $tenant = Filament::getTenant();
+
+        return $tenant instanceof \App\Domain\Company\Models\Company && ! $tenant->isHolding();
     }
 
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-chart-bar';
 
-    protected static string|UnitEnum|null $navigationGroup = 'Konten Operasional';
+    protected static string|UnitEnum|null $navigationGroup = 'Data & Konten';
+
+    protected static ?string $navigationLabel = 'Angka Statistik';
 
     protected static ?string $modelLabel = 'Statistik Perusahaan';
 

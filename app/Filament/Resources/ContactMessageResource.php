@@ -40,7 +40,7 @@ class ContactMessageResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-inbox';
 
-    protected static string|UnitEnum|null $navigationGroup = 'Pengaturan';
+    protected static string|UnitEnum|null $navigationGroup = 'Data & Konten';
 
     protected static ?string $navigationLabel = 'Pesan Masuk';
 
@@ -48,7 +48,7 @@ class ContactMessageResource extends Resource
 
     protected static ?string $pluralModelLabel = 'Pesan Masuk';
 
-    protected static ?int $navigationSort = 1;
+    protected static ?int $navigationSort = 5;
 
     public static function getNavigationBadge(): ?string
     {

@@ -17,21 +17,17 @@ use Filament\Schemas\Schema;
 
 class Dashboard extends BaseDashboard
 {
-    protected static ?string $title = 'Dashboard';
+    protected static ?string $title = 'Beranda CMS';
 
-    protected static bool $shouldRegisterNavigation = false;
+    protected static ?string $navigationLabel = 'Beranda CMS';
+
+    protected static ?int $navigationSort = -10;
+
+    protected static bool $shouldRegisterNavigation = true;
 
     public static function shouldRegisterNavigation(): bool
     {
-        return false;
-    }
-
-    public function mount(): void
-    {
-        $tenant = Filament::getTenant();
-        if ($tenant && ! app()->runningUnitTests()) {
-            redirect()->to(EditWebsitePage::getUrl(['tenant' => $tenant, 'pageKey' => 'beranda']));
-        }
+        return true;
     }
 
     public function content(Schema $schema): Schema

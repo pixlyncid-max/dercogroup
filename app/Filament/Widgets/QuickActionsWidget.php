@@ -48,8 +48,16 @@ class QuickActionsWidget extends Widget
 
     public function getPagesUrl(): string
     {
+        $company = $this->getCompany();
+        if (! $company) {
+            return '#';
+        }
+
         try {
-            return PageResource::getUrl('index');
+            return \App\Filament\Pages\EditWebsitePage::getUrl([
+                'tenant' => $company,
+                'pageKey' => 'beranda',
+            ]);
         } catch (\Throwable) {
             return '#';
         }

@@ -27,9 +27,9 @@ class ManageSiteTextsAndMedia extends Page
 
     protected static string|UnitEnum|null $navigationGroup = 'Pengaturan';
 
-    protected static ?string $navigationLabel = 'Teks & Media Website';
+    protected static ?string $navigationLabel = 'Teks & Gambar Global';
 
-    protected static ?string $title = 'Kontrol Teks & Media Website';
+    protected static ?string $title = 'Kontrol Teks & Gambar Global';
 
     protected static ?int $navigationSort = 3;
 
