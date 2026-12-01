@@ -5,6 +5,8 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
         <title inertia>{{ config('app.name', 'PT Derco Bara Energy') }}</title>
+        <link rel="icon" type="image/png" href="{{ asset('images/logo/Logo-DercoBaraEnergy-compact.png') }}">
+        <link rel="apple-touch-icon" href="{{ asset('images/logo/Logo-DercoBaraEnergy-compact.png') }}">
 
         @php
             $manifestPath = public_path('build/manifest.json');

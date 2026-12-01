@@ -51,6 +51,7 @@ class AdminPanelProvider extends PanelProvider
             ->brandName('Derco Bara Energy CMS')
             ->brandLogo(fn () => view('filament.brand'))
             ->brandLogoHeight('2.25rem')
+            ->favicon(asset('images/logo/Logo-DercoBaraEnergy-compact.png'))
             ->homeUrl(fn () => Filament::getTenant() ? route('filament.admin.pages.dashboard', ['tenant' => Filament::getTenant()]) : '/admin')
             ->sidebarWidth('17.5rem')
             ->sidebarCollapsibleOnDesktop(false)
