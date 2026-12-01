@@ -23,7 +23,7 @@ async function bootstrap() {
     }
 
     await createInertiaApp({
-        title: (title) => (title ? `${title} — ${appName}` : appName),
+        title: (title) => title || appName,
         resolve: (name) =>
             resolvePageComponent(
                 `./pages/${name}.tsx`,
