@@ -148,10 +148,20 @@ class EditWebsitePage extends Page
             $defaultData = $blockClass::defaults();
             $rawBlockData = $block?->data ?? [];
 
-            $this->formData[$sectionKey] = array_replace_recursive(
+            $merged = array_replace_recursive(
                 $defaultData,
                 is_array($rawBlockData) ? $rawBlockData : [],
             );
+
+            foreach ($blockClass::fields() as $field) {
+                $fieldName = (string) ($field['name'] ?? '');
+                $fieldType = (string) ($field['type'] ?? 'text');
+                if ($fieldType === 'text' && is_array($merged[$fieldName] ?? null)) {
+                    $merged[$fieldName] = (string) ($merged[$fieldName]['id'] ?? $merged[$fieldName]['en'] ?? '');
+                }
+            }
+
+            $this->formData[$sectionKey] = $merged;
 
             $this->visibility[$sectionKey] = $block?->is_visible ?? true;
         }

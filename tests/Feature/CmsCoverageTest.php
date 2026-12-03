@@ -67,3 +67,10 @@ it('exposes image and banner_image fields on page blocks', function (): void {
         ->and($operationFieldNames)->toContain('banner_image')
         ->and($contactFieldNames)->toContain('banner_image');
 });
+
+it('binds scalar text fields without locale suffix in edit-website-page blade', function (): void {
+    $blade = file_get_contents(resource_path('views/filament/pages/edit-website-page.blade.php'));
+
+    expect($blade)->toContain('$isTranslatableText = $fType === \'translatable_text\';')
+        ->and($blade)->toContain('"formData.{$secKey}.{$fName}"');
+});

@@ -372,9 +372,21 @@
                                     @endphp
 
                                     <div class="{{ $isFullWidth ? 'md:col-span-2' : 'md:col-span-1' }} space-y-2">
-                                        {{-- 1. Translatable Short Text --}}
+                                        {{-- 1. Short Text (Translatable or Scalar) --}}
                                         @if (in_array($fType, ['translatable_text', 'text'], true))
-                                            <div class="space-y-1.5" wire:key="field-wrapper-{{ $secKey }}-{{ $fName }}-{{ $locale }}" x-data="{ len: 0 }">
+                                            @php
+                                                $isTranslatableText = $fType === 'translatable_text';
+                                                $textModelPath = $isTranslatableText
+                                                    ? "formData.{$secKey}.{$fName}.{$locale}"
+                                                    : "formData.{$secKey}.{$fName}";
+                                                $textWireKey = $isTranslatableText
+                                                    ? "{$secKey}-{$fName}-{$locale}"
+                                                    : "{$secKey}-{$fName}";
+                                                $textPlaceholder = $isTranslatableText
+                                                    ? 'Ketik ' . strtolower($fLabel) . ' (' . strtoupper($locale) . ')...'
+                                                    : 'Ketik ' . strtolower($fLabel) . '...';
+                                            @endphp
+                                            <div class="space-y-1.5" wire:key="field-wrapper-{{ $textWireKey }}" x-data="{ len: 0 }">
                                                 <div class="flex items-center justify-between">
                                                     <label class="block text-xs font-bold text-slate-700 dark:text-slate-200">
                                                         {{ $fLabel }}
@@ -383,11 +395,11 @@
                                                     <span class="text-[10px] text-slate-400 font-mono" x-text="len + ' kar'"></span>
                                                 </div>
                                                 <input type="text"
-                                                       wire:key="input-{{ $secKey }}-{{ $fName }}-{{ $locale }}"
-                                                       wire:model="formData.{{ $secKey }}.{{ $fName }}.{{ $locale }}"
+                                                       wire:key="input-{{ $textWireKey }}"
+                                                       wire:model="{{ $textModelPath }}"
                                                        x-init="len = $el.value.length"
                                                        @input="len = $el.value.length"
-                                                       placeholder="Ketik {{ strtolower($fLabel) }} ({{ strtoupper($locale) }})..."
+                                                       placeholder="{{ $textPlaceholder }}"
                                                        class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-white dark:bg-slate-800 border border-slate-200 dark:border-white/10 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 text-slate-900 dark:text-white transition shadow-sm placeholder:text-slate-400" />
                                                 @if ($fHelp)
                                                     <p class="text-[11px] text-slate-500">{{ $fHelp }}</p>
@@ -583,9 +595,17 @@
                                                                     <div class="space-y-1" wire:key="rep-sub-wrapper-{{ $secKey }}-{{ $fName }}-{{ $idx }}-{{ $sName }}-{{ $locale }}">
                                                                         <label class="text-[11px] font-semibold text-slate-600 dark:text-slate-300">{{ $sLabel }}</label>
                                                                         @if (in_array($sType, ['translatable_text', 'text'], true))
+                                                                            @php
+                                                                                $subModelPath = $sType === 'translatable_text'
+                                                                                    ? "formData.{$secKey}.{$fName}.{$idx}.{$sName}.{$locale}"
+                                                                                    : "formData.{$secKey}.{$fName}.{$idx}.{$sName}";
+                                                                                $subWireKey = $sType === 'translatable_text'
+                                                                                    ? "{$secKey}-{$fName}-{$idx}-{$sName}-{$locale}"
+                                                                                    : "{$secKey}-{$fName}-{$idx}-{$sName}";
+                                                                            @endphp
                                                                             <input type="text"
-                                                                                   wire:key="rep-input-{{ $secKey }}-{{ $fName }}-{{ $idx }}-{{ $sName }}-{{ $locale }}"
-                                                                                   wire:model="formData.{{ $secKey }}.{{ $fName }}.{{ $idx }}.{{ $sName }}.{{ $locale }}"
+                                                                                   wire:key="rep-input-{{ $subWireKey }}"
+                                                                                   wire:model="{{ $subModelPath }}"
                                                                                    placeholder="{{ $sLabel }}..."
                                                                                    class="w-full px-3 py-1.5 rounded-lg text-xs bg-white dark:bg-slate-800 border border-slate-200 text-slate-900 dark:text-white" />
                                                                         @elseif (in_array($sType, ['translatable_textarea', 'translatable_richtext'], true))
